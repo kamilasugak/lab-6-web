@@ -1,0 +1,159 @@
+<html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Краса врятує світ</title>
+    <link rel=" stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="block" id="block1">
+        <h1>Будь красивим щодня!</h1>
+    </div>
+
+    <div class="middle-row">
+
+        <!-- Ліва колонка -->
+        <div class="block2">
+            <h2 class="menu-title">Меню</h2>
+            <ul class="menu-list">
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="dior.html">Dior</a></li>
+                <li><a href="chanel.html">Chanel</a></li>
+                <li><a href="hillary.html">Hillary</a></li>
+                <li><a href="givenchy.html">Givenchy</a></li>
+            </ul>
+        </div>
+
+        <!-- Середня колонка (блок 3 і блок 5) -->
+        <div class="left-column">
+            <div class="block3">
+                <!-- Toast creator form inserted by assignment -->
+                <div id="toast-creator" style="margin:12px 0;padding:8px;border:1px dashed rgba(0,0,0,0.2);background:rgba(255,255,255,0.02)">
+                    <h3>Створити набір Toasts</h3>
+                    <p>Вкажіть кількість тостів і натисніть "Створити". Потім наповніть заголовки та повідомлення, і натисніть Зберегти.</p>
+                    <label>Кількість: <input type="number" id="toast-count" min="1" max="20" value="3"></label>
+                    <button id="create-toasts-btn" type="button">Створити</button>
+                    <form id="toasts-form" style="margin-top:10px;"></form>
+                    <button id="save-toasts-btn" type="button">Зберегти на сервер</button>
+                    <div id="save-result" style="margin-top:8px;color:green"></div>
+                </div>
+                <p>
+                    Світ косметики — це чарівна всесвітня сцена, де поєднуються наука і краса,
+                    створюючи засоби, які допомагають людині виражати себе, підкреслювати індивідуальність і почуватися впевнено.
+                    Тут зустрічаються кольори, аромати, текстури та інновації, які роблять догляд за собою не просто звичкою,
+                    а справжнім мистецтвом.
+                </p>
+            </div>
+            <div class="block5">
+                <div class="makeup-container">
+                    <div class="makeup-left">
+                        <a href="https://www.byrdie.com/best-face-serums-4588133" target="_blank">
+                            Дізнатися інформацію можна, натиснувши
+                            на картинку! Приємного перегляду!
+                        </a>
+                    </div>
+                    <div class="makeup-center">
+                        <img src="make.jpg" alt="Косметика" usemap="#makeupmap" class="makeup-img">
+                    </div>
+                    <div class="makeup-right">
+                        <p>Люди найперше звертають увагу на обличчя – воно відображає стиль і догляд.</p>
+                    </div>
+                </div>
+
+                <map name="makeupmap">
+                    <area shape="rect" coords="50,100,150,200"
+                          href="https://www.byrdie.com/best-face-serums-4588133"
+                          alt="Пінка та тонік" target="_blank" title="Про очищення – огляд серумів">
+                    <area shape="rect" coords="160,100,260,200"
+                          href="https://people.com/best-toners-11801932"
+                          alt="Тонік" target="_blank" title="Про тоніки – огляд People">
+                    <area shape="rect" coords="300,100,400,200"
+                          href="https://www.byrdie.com/best-face-serums-4588133"
+                          alt="Сироватка" target="_blank" title="Про сироватку – огляд Byrdie">
+                </map>
+            </div>
+        </div>
+
+        <!-- Права колонка (блок 4 і блок 6) -->
+        <div class="right-column">
+            <div class="block4">
+                <p class="block4-text">Простота — це наше все</p>
+                <img src="face.jpg" alt="Лице" class="block4-img">
+            </div>
+            <div class="block6">
+                <p class="intro-text">Основні принципи догляду за собою:</p>
+                <ol class="care-list">
+                    <li>Регулярний догляд за шкірою обличчя та рук.</li>
+                    <li>Використання косметики, що підходить саме твоєму типу шкіри.</li>
+                    <li>Натуральні засоби для волосся і шкіри – твої найкращі друзі.</li>
+                </ol>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="block" id="block7">
+        <h2>Краса в простоті</h2>
+    </div>
+
+<script>
+// Toast creator scripts (vanilla JS)
+(function(){
+    function el(html){ const d=document.createElement('div'); d.innerHTML=html; return d.firstElementChild; }
+    const createBtn = document.getElementById('create-toasts-btn');
+    const countInput = document.getElementById('toast-count');
+    const form = document.getElementById('toasts-form');
+    const saveBtn = document.getElementById('save-toasts-btn');
+    const resultBox = document.getElementById('save-result');
+
+    createBtn.addEventListener('click', function(){
+        const n = Math.max(1, Math.min(20, parseInt(countInput.value)||1));
+        form.innerHTML = '';
+        for(let i=0;i<n;i++){
+            const block = document.createElement('fieldset');
+            block.style.marginBottom = '8px';
+            block.innerHTML = '<legend>Toast #' + (i+1) + '</legend>'
+                + '<label>Заголовок:<br><input type="text" name="title" data-index="'+i+'" style="width:95%" value="Заголовок '+(i+1)+'"></label><br>'
+                + '<label>Повідомлення:<br><textarea name="body" data-index="'+i+'" style="width:95%" rows="2">Повідомлення '+(i+1)+'</textarea></label><br>'
+                + '<label>Авто-зникнення (сек): <input type="number" name="timeout" data-index="'+i+'" value="5" min="0"></label>';
+            form.appendChild(block);
+        }
+    });
+
+    saveBtn.addEventListener('click', function(){
+        const toasts = [];
+        const titles = form.querySelectorAll('input[name="title"]');
+        const bodies = form.querySelectorAll('textarea[name="body"]');
+        const timeouts = form.querySelectorAll('input[name="timeout"]');
+        for(let i=0;i<titles.length;i++){
+            toasts.push({
+                id: i+1,
+                title: titles[i].value,
+                body: bodies[i].value,
+                timeout: Number(timeouts[i].value)||0,
+                created_at: new Date().toISOString()
+            });
+        }
+        resultBox.textContent = 'Зберігання...';
+        fetch('save.php', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({toasts: toasts})
+        }).then(r=>r.text()).then(txt=>{
+            resultBox.textContent = txt;
+        }).catch(err=>{
+            console.error(err);
+            resultBox.textContent = 'Помилка: '+err;
+        });
+    });
+
+    // Auto-create initial fields so user sees something
+    createBtn.click();
+})();
+</script>
+
+</body>
+</html>
+</html>

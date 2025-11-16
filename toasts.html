@@ -1,0 +1,166 @@
+<html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Краса врятує світ</title>
+    <link rel=" stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="block" id="block1">
+        <h1>Будь красивим щодня!</h1>
+    </div>
+
+    <div class="middle-row">
+
+        <!-- Ліва колонка -->
+        <div class="block2">
+            <h2 class="menu-title">Меню</h2>
+            <ul class="menu-list">
+                <li><a href="index.html">Головна</a></li>
+                <li><a href="dior.html">Dior</a></li>
+                <li><a href="chanel.html">Chanel</a></li>
+                <li><a href="hillary.html">Hillary</a></li>
+                <li><a href="givenchy.html">Givenchy</a></li>
+            </ul>
+        </div>
+
+        <!-- Середня колонка (блок 3 і блок 5) -->
+        <div class="left-column">
+            <div class="block3">
+                <!-- Toasts renderer (друга сторінка) -->
+                <div id="toasts-render-area" style="margin-top:12px;">
+                    <h3>Набір Toasts (з сервера)</h3>
+                    <p>Тут будуть показані збережені тости. Сторінка періодично перевіряє сервер на зміни.</p>
+                </div>
+
+                <p>
+                    Світ косметики — це чарівна всесвітня сцена, де поєднуються наука і краса,
+                    створюючи засоби, які допомагають людині виражати себе, підкреслювати індивідуальність і почуватися впевнено.
+                    Тут зустрічаються кольори, аромати, текстури та інновації, які роблять догляд за собою не просто звичкою,
+                    а справжнім мистецтвом.
+                </p>
+            </div>
+            <div class="block5">
+                <div class="makeup-container">
+                    <div class="makeup-left">
+                        <a href="https://www.byrdie.com/best-face-serums-4588133" target="_blank">
+                            Дізнатися інформацію можна, натиснувши
+                            на картинку! Приємного перегляду!
+                        </a>
+                    </div>
+                    <div class="makeup-center">
+                        <img src="make.jpg" alt="Косметика" usemap="#makeupmap" class="makeup-img">
+                    </div>
+                    <div class="makeup-right">
+                        <p>Люди найперше звертають увагу на обличчя – воно відображає стиль і догляд.</p>
+                    </div>
+                </div>
+
+                <map name="makeupmap">
+                    <area shape="rect" coords="50,100,150,200"
+                          href="https://www.byrdie.com/best-face-serums-4588133"
+                          alt="Пінка та тонік" target="_blank" title="Про очищення – огляд серумів">
+                    <area shape="rect" coords="160,100,260,200"
+                          href="https://people.com/best-toners-11801932"
+                          alt="Тонік" target="_blank" title="Про тоніки – огляд People">
+                    <area shape="rect" coords="300,100,400,200"
+                          href="https://www.byrdie.com/best-face-serums-4588133"
+                          alt="Сироватка" target="_blank" title="Про сироватку – огляд Byrdie">
+                </map>
+            </div>
+        </div>
+
+        <!-- Права колонка (блок 4 і блок 6) -->
+        <div class="right-column">
+            <div class="block4">
+                <p class="block4-text">Простота — це наше все</p>
+                <img src="face.jpg" alt="Лице" class="block4-img">
+            </div>
+            <div class="block6">
+                <p class="intro-text">Основні принципи догляду за собою:</p>
+                <ol class="care-list">
+                    <li>Регулярний догляд за шкірою обличчя та рук.</li>
+                    <li>Використання косметики, що підходить саме твоєму типу шкіри.</li>
+                    <li>Натуральні засоби для волосся і шкіри – твої найкращі друзі.</li>
+                </ol>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="block" id="block7">
+        <h2>Краса в простоті</h2>
+    </div>
+
+<script>
+(function(){
+    const renderArea = document.getElementById('toasts-render-area');
+    // create wrapper for toasts (fixed)
+    let wrapper = document.createElement('div');
+    wrapper.className = 'toast-wrapper';
+    document.body.appendChild(wrapper);
+
+    function renderToasts(data){
+        // Remove old toasts in wrapper
+        wrapper.innerHTML = '';
+        if(!data || !data.toasts) return;
+        data.toasts.forEach(function(t, idx){
+            const div = document.createElement('div');
+            div.className = 'toast';
+            div.dataset.toastId = t.id || idx;
+            div.innerHTML = '<div class="title">'+escapeHtml(t.title)+'</div>'
+                          + '<div class="body">'+escapeHtml(t.body)+'</div>';
+            wrapper.appendChild(div);
+            // Auto-hide after timeout (if >0)
+            if(t.timeout && Number(t.timeout)>0){
+                setTimeout(()=> {
+                    if(div && div.parentNode) div.parentNode.removeChild(div);
+                }, Number(t.timeout)*1000);
+            }
+        });
+        // Also show a textual list in the page area
+        renderArea.querySelectorAll('.list').forEach(n=>n.remove());
+        const list = document.createElement('div');
+        list.className = 'list';
+        list.style.marginTop = '8px';
+        if(data.toasts.length===0) list.textContent = 'Немає збережених тостів.';
+        else {
+            const ul = document.createElement('ul');
+            data.toasts.forEach(function(t){
+                const li = document.createElement('li');
+                li.textContent = (t.id?('#'+t.id+' '):'') + t.title + ' — ' + (t.body.length>60? t.body.slice(0,60)+'…': t.body);
+                ul.appendChild(li);
+            });
+            list.appendChild(ul);
+        }
+        renderArea.appendChild(list);
+    }
+
+    function fetchAndRender(){
+        fetch('load.php').then(r=>r.json()).then(data=>{
+            // naive deep compare by JSON to avoid unnecessary re-rendering
+            const prev = window._lastToastsJson || '';
+            const cur = JSON.stringify(data);
+            if(cur !== prev){
+                window._lastToastsJson = cur;
+                renderToasts(data);
+            }
+        }).catch(err=>{
+            console.error('Помилка завантаження:', err);
+        });
+    }
+
+    // Escaping helper
+    function escapeHtml(str){ if(!str) return ''; return String(str).replace(/[&<>"]/g,function(s){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[s];}); }
+
+    // Initial fetch and set interval (6 sec)
+    fetchAndRender();
+    setInterval(fetchAndRender, 6000);
+})();
+</script>
+
+</body>
+</html>
+</html>
